@@ -15,6 +15,7 @@
     "check": "npm run check:worker && npm run check:app",
     "check:worker": "npm run check --workspace=worker",
     "check:app": "npm run check --workspace=app",
+    "lint:comments": "node scripts/lint-no-comments.mjs",
     "dev:worker": "npm run dev --workspace=worker",
     "dev:app": "npm run dev --workspace=app",
     "dev:site": "vp run --filter @t3zepp/site dev",
