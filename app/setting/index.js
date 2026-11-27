@@ -10,7 +10,6 @@ AppSettingsPage({
         },
       },
       [
-        // Header
         View(
           {
             style: {
@@ -21,7 +20,7 @@ AppSettingsPage({
           },
           [
             Text({
-              text: "T3Zepp",
+              text: "T3 Watch",
               style: {
                 color: "#ffffff",
                 fontSize: "20px",
@@ -40,7 +39,6 @@ AppSettingsPage({
           ],
         ),
 
-        // Pairing Card
         View(
           {
             style: {
@@ -114,7 +112,7 @@ AppSettingsPage({
             ),
             Link(
               {
-                source: "https://t3zepp.devarshi.dev/pair",
+                source: "https://t3watch.devarshi.dev/pair",
               },
               [
                 View(
@@ -159,7 +157,7 @@ AppSettingsPage({
               [
                 Link(
                   {
-                    source: "https://t3zepp.devarshi.dev/pair",
+                    source: "https://t3watch.devarshi.dev/pair",
                   },
                   [
                     Text(
@@ -171,7 +169,7 @@ AppSettingsPage({
                           textDecoration: "underline",
                         },
                       },
-                      "https://t3zepp.devarshi.dev/pair",
+                      "https://t3watch.devarshi.dev/pair",
                     ),
                   ],
                 ),
@@ -180,7 +178,6 @@ AppSettingsPage({
           ],
         ),
 
-        // About & Repo Card
         View(
           {
             style: {
@@ -204,7 +201,7 @@ AppSettingsPage({
               },
             }),
             Text({
-              text: "T3Zepp is an independent companion for T3 Code on Zepp OS 4.0. AGPL-3.0 licensed.",
+              text: "T3 Watch is an independent companion for T3 Code on Zepp OS 4.0. AGPL-3.0 licensed.\n\nFeedback & Support: me@devarshi.dev",
               style: {
                 color: "#71717a",
                 fontSize: "12px",

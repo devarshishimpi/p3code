@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "t3zepp",
+  "name": "t3watch",
   "main": "src/index.js",
   "compatibility_date": "2026-11-09",
   "workers_dev": true,
@@ -13,7 +13,7 @@
   },
   "routes": [
     {
-      "pattern": "t3zepp.devarshi.dev",
+      "pattern": "t3watch.devarshi.dev",
       "custom_domain": true
     }
   ],

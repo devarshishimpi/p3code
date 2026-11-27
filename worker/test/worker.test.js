@@ -19,9 +19,9 @@ const mockStaticAssets = {
   async fetch(request) {
     const path = new URL(request.url).pathname;
     const pages = {
-      "/": "<!doctype html><title>T3 Zepp landing</title>",
-      "/install": "<!doctype html><title>Install T3 Zepp</title>",
-      "/pair": "<!doctype html><title>T3 Zepp Pairing</title>",
+      "/": "<!doctype html><title>T3 Watch landing</title>",
+      "/install": "<!doctype html><title>Install T3 Watch</title>",
+      "/pair": "<!doctype html><title>T3 Watch Pairing</title>",
     };
     const html = pages[path];
     return new Response(html ?? "Not found", {
@@ -38,10 +38,10 @@ test("serves static pages through Assets and health check on /health", async () 
   assert.equal(root.status, 200);
   assert.equal(root.headers.get("content-type"), "text/html; charset=utf-8");
   const html = await root.text();
-  assert.match(html, /T3 Zepp landing/);
+  assert.match(html, /T3 Watch landing/);
 
   const install = await worker.fetch(request({}, "GET", "/install"), env);
-  assert.match(await install.text(), /Install T3 Zepp/);
+  assert.match(await install.text(), /Install T3 Watch/);
 
   const health = await worker.fetch(request({}, "GET", "/health"), env);
   assert.deepEqual(await health.json(), { ok: true });
@@ -193,7 +193,7 @@ test("supports public proxy mode with custom T3 credentials in body, headers, an
   });
 
   // 1. Credentials in JSON body (no worker key, empty env)
-  const bodyReq = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const bodyReq = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -209,7 +209,7 @@ test("supports public proxy mode with custom T3 credentials in body, headers, an
   assert.equal(calls[0].accessToken, "user-session-token-123");
 
   // 2. Credentials in headers (no worker key, empty env)
-  const headerReq = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const headerReq = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -225,7 +225,7 @@ test("supports public proxy mode with custom T3 credentials in body, headers, an
   assert.equal(calls[1].accessToken, "header-token-456");
 
   // 3. Credentials encoded in Bearer key (url#token)
-  const keyReq = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const keyReq = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -349,12 +349,12 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   const env = { DB: mockDb, ASSETS: mockStaticAssets };
 
   // 1. GET /pair returns HTML
-  const pairPage = await worker.fetch(new Request("https://t3zepp.devarshi.dev/pair"), env);
+  const pairPage = await worker.fetch(new Request("https://t3watch.devarshi.dev/pair"), env);
   assert.equal(pairPage.status, 200);
-  assert.match(await pairPage.text(), /T3 Zepp Pairing/);
+  assert.match(await pairPage.text(), /T3 Watch Pairing/);
 
   // 2. POST /api/pair/init
-  const initReq = new Request("https://t3zepp.devarshi.dev/api/pair/init", {
+  const initReq = new Request("https://t3watch.devarshi.dev/api/pair/init", {
     method: "POST",
     headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.10" },
     body: JSON.stringify({
@@ -370,7 +370,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.match(initData.pairingCode, /^\d{6}$/);
 
   for (let attempt = 2; attempt <= 5; attempt++) {
-    const allowed = await worker.fetch(new Request("https://t3zepp.devarshi.dev/api/pair/init", {
+    const allowed = await worker.fetch(new Request("https://t3watch.devarshi.dev/api/pair/init", {
       method: "POST",
       headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.10" },
       body: JSON.stringify({
@@ -381,7 +381,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
     }), env);
     assert.equal(allowed.status, 200, `attempt ${attempt} should be allowed`);
   }
-  const limited = await worker.fetch(new Request("https://t3zepp.devarshi.dev/api/pair/init", {
+  const limited = await worker.fetch(new Request("https://t3watch.devarshi.dev/api/pair/init", {
     method: "POST",
     headers: { "content-type": "application/json", "cf-connecting-ip": "192.0.2.10" },
     body: JSON.stringify({
@@ -393,7 +393,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal(limited.status, 429);
 
   // 3. POST /api/pair/claim
-  const claimReq = new Request("https://t3zepp.devarshi.dev/api/pair/claim", {
+  const claimReq = new Request("https://t3watch.devarshi.dev/api/pair/claim", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ pairingCode: initData.pairingCode }),
@@ -404,7 +404,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal(claimData.deviceKey, initData.deviceKey);
 
   // 4. POST /v1/usage with deviceKey in Bearer header
-  const usageReq = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const usageReq = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -427,7 +427,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal(calls[0].accessToken, "d1-token-999");
 
   // 5. POST /api/device/update
-  const updateReq = new Request("https://t3zepp.devarshi.dev/api/device/update", {
+  const updateReq = new Request("https://t3watch.devarshi.dev/api/device/update", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -439,7 +439,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal(updateResp.status, 200);
 
   // 6. POST /v1/usage now uses updated URL
-  const usageReq2 = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const usageReq2 = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -453,7 +453,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal(calls[1].base, "https://new-d1-tunnel.example.com");
 
   // 7. Revoke deviceKey
-  const revokeReq = new Request("https://t3zepp.devarshi.dev/api/device/revoke", {
+  const revokeReq = new Request("https://t3watch.devarshi.dev/api/device/revoke", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ deviceKey: initData.deviceKey }),
@@ -461,7 +461,7 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
   assert.equal((await worker.fetch(revokeReq, env)).status, 200);
 
   // Now usage with revoked key fails with 401
-  const usageReq3 = new Request("https://t3zepp.devarshi.dev/v1/usage", {
+  const usageReq3 = new Request("https://t3watch.devarshi.dev/v1/usage", {
     method: "POST",
     headers: {
       "content-type": "application/json",

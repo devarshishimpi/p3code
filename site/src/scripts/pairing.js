@@ -92,7 +92,7 @@ async function handlePair(e) {
     }
     status.className = "status-msg status-success";
     status.textContent =
-      "Pairing code generated! Type " + data.pairingCode + " in T3 Zepp settings in Zepp.";
+      "Pairing code generated! Type " + data.pairingCode + " in T3 Watch settings in Zepp.";
     showStatus(status);
   } catch (err) {
     status.className = "status-msg status-error";
