@@ -2,15 +2,15 @@
   "configVersion": "v3",
   "app": {
     "appId": 1135778,
-    "appName": "T3Zepp",
+    "appName": "T3 Watch",
     "appType": "app",
     "version": {
-      "code": 17,
-      "name": "0.1.7"
+      "code": 18,
+      "name": "0.1.8"
     },
     "icon": "icon.png",
     "vender": "personal",
-    "description": "T3 Code companion for Amazfit.\n\nBring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more."
+    "description": "T3 Code companion for Amazfit.\n\nBring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.\n\nFeedback & Support:\nIf you encounter any issues or have suggestions, please feel free to contact me at me@devarshi.dev."
   },
   "permissions": ["data:os.device.info", "device:os.local_storage"],
   "runtime": {
@@ -43,7 +43,7 @@
   },
   "i18n": {
     "en-US": {
-      "appName": "T3Zepp"
+      "appName": "T3 Watch"
     }
   },
   "defaultLanguage": "en-US"

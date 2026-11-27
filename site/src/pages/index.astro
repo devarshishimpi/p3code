@@ -12,37 +12,38 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://t3zepp.devarshi.dev/#website",
-      url: "https://t3zepp.devarshi.dev/",
-      name: "T3Zepp",
+      "@id": "https://t3watch.devarshi.dev/#website",
+      url: "https://t3watch.devarshi.dev/",
+      name: "T3 Watch",
       description:
         "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
       inLanguage: "en",
-      publisher: { "@id": "https://t3zepp.devarshi.dev/#creator" },
+      publisher: { "@id": "https://t3watch.devarshi.dev/#creator" },
     },
     {
       "@type": "Person",
-      "@id": "https://t3zepp.devarshi.dev/#creator",
+      "@id": "https://t3watch.devarshi.dev/#creator",
       name: "Devarshi Shimpi",
       url: "https://devarshi.dev/",
+      email: "me@devarshi.dev",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://t3zepp.devarshi.dev/#application",
-      name: "T3Zepp",
-      url: "https://t3zepp.devarshi.dev/",
+      "@id": "https://t3watch.devarshi.dev/#application",
+      name: "T3 Watch",
+      url: "https://t3watch.devarshi.dev/",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Zepp OS 4.0",
       description:
         "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
       isAccessibleForFree: true,
-      author: { "@id": "https://t3zepp.devarshi.dev/#creator" },
+      author: { "@id": "https://t3watch.devarshi.dev/#creator" },
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        url: "https://t3zepp.devarshi.dev/install/",
+        url: "https://t3watch.devarshi.dev/install/",
       },
     },
   ],
@@ -50,7 +51,7 @@ const structuredData = {
 ---
 
 <SiteLayout
-  title="T3Zepp | T3 Code companion for Amazfit."
+  title="T3 Watch | T3 Code companion for Amazfit."
   description="Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more."
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -70,7 +71,7 @@ const structuredData = {
         </p>
         <div class="actions">
           <a class="button primary" href="/install">
-            Install T3Zepp
+            Install T3 Watch
           </a>
           <a
             class="button"
@@ -104,7 +105,7 @@ const structuredData = {
           <div
             class="stats-card"
             role="region"
-            aria-label="Illustrative T3 Zepp watch screen with provider usage trend"
+            aria-label="Illustrative T3 Watch watch screen with provider usage trend"
           >
             <div class="stats-top">
               <span>Usage overview</span>
@@ -163,7 +164,7 @@ const structuredData = {
             <div class="feature-index">02 / GATEWAY</div>
             <h3>Keep the session close</h3>
             <p>
-              The <a href="https://t3zepp.devarshi.dev">public gateway</a>{" "}
+              The <a href="https://t3watch.devarshi.dev">public gateway</a>{" "}
               connects to your T3 Code server over HTTPS. Your T3 Code session
               token never goes to the watch.
             </p>
@@ -199,9 +200,9 @@ const structuredData = {
             </p>
           </details>
           <details name="landing-faq">
-            <summary>Is T3 Zepp free?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <summary>Is T3 Watch free?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
-              Yes. T3 Zepp is free and open source under the AGPL-3.0 license.
+              Yes. T3 Watch is free and open source under the AGPL-3.0 license.
               A compatible watch and T3 Code server are required.
             </p>
           </details>
@@ -216,7 +217,7 @@ const structuredData = {
             <summary>Do I need to build the app or run a proxy?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
               No. Install the public Zepp Store app and use the hosted proxy at
-              t3zepp.devarshi.dev. You only need to connect your T3 Code server
+              t3watch.devarshi.dev. You only need to connect your T3 Code server
               and pair your watch. Building the app or running your own proxy
               is optional.
             </p>
@@ -230,6 +231,15 @@ const structuredData = {
               token when needed. The watch receives a separate revocable key.
             </p>
           </details>
+          <details name="landing-faq">
+            <summary>How can I send feedback or get support?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <p>
+              If you encounter any issues or have suggestions, please contact{" "}
+              <a href="mailto:me@devarshi.dev">me@devarshi.dev</a>{" "}
+              or open an issue on{" "}
+              <a href="https://github.com/devarshishimpi/t3zepp/issues" target="_blank" rel="noopener">GitHub</a>.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -239,7 +249,7 @@ const structuredData = {
           <div class="section-label">One quick setup</div>
           <h2>Start with your first sync.</h2>
           <p>
-            Install T3 Zepp, connect your T3 Code server, then check in
+            Install T3 Watch, connect your T3 Code server, then check in
             whenever you like. Setup walks you through each step.
           </p>
           <a class="button primary" href="/install">
@@ -265,7 +275,7 @@ const structuredData = {
         </aside>
       </div>
     </section>
-    <section class="manifesto" aria-label="T3 Zepp project vision">
+    <section class="manifesto" aria-label="T3 Watch project vision">
       <div class="manifesto-inner">
         <p>Built around the tools you already use.<br /><em>Made for wherever T3 Code goes next.</em></p>
         <div class="manifesto-foot"><span>DESIGNED TO GROW WITH T3 CODE</span></div>
@@ -278,7 +288,7 @@ const structuredData = {
       "@graph": [
         {
           "@type": "SoftwareApplication",
-          "name": "T3Zepp",
+          "name": "T3 Watch",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Zepp OS 4.0",
           "description": "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
@@ -295,13 +305,13 @@ const structuredData = {
             },
             {
               "@type": "Question",
-              "name": "What does T3 Zepp display?",
-              "acceptedAnswer": { "@type": "Answer", "text": "T3 Zepp shows T3 Code usage totals, tokens, provider limits, and trends in a compact watch view." }
+              "name": "What does T3 Watch display?",
+              "acceptedAnswer": { "@type": "Answer", "text": "T3 Watch shows T3 Code usage totals, tokens, provider limits, and trends in a compact watch view." }
             },
             {
               "@type": "Question",
-              "name": "Is T3 Zepp free?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. T3 Zepp is free and open source under the AGPL-3.0 license. A compatible watch and T3 Code server are required." }
+              "name": "Is T3 Watch free?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. T3 Watch is free and open source under the AGPL-3.0 license. A compatible watch and T3 Code server are required." }
             }
           ]
         }

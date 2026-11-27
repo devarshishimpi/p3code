@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://t3zepp.devarshi.dev/sitemap.xml
+Sitemap: https://t3watch.devarshi.dev/sitemap.xml

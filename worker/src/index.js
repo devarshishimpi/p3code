@@ -219,7 +219,7 @@ export function createWorker({ readUsage = readT3Usage, clock = () => new Date()
         if ((!customT3Base || !customT3Token) && deviceKey && env.DB) {
           const device = await getDevice(env.DB, deviceKey);
           if (!device) {
-            return json({ error: "Device key not recognized or revoked. Pair at https://t3zepp.devarshi.dev/pair" }, 401);
+            return json({ error: "Device key not recognized or revoked. Pair at https://t3watch.devarshi.dev/pair" }, 401);
           }
           customT3Base = device.t3_base_url;
           customT3Token = device.t3_access_token;

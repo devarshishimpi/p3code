@@ -1,4 +1,4 @@
--- D1 schema for T3 Zepp multi-account persistent device keys and pairing sessions
+-- D1 schema for T3 Watch multi-account persistent device keys and pairing sessions
 
 CREATE TABLE IF NOT EXISTS devices (
   device_key TEXT PRIMARY KEY,

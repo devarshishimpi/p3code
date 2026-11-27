@@ -1,20 +1,20 @@
-# T3Zepp
+# T3 Watch
 
 **T3 Code companion for Amazfit**
 
 Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.
 
-T3Zepp is an independent companion app for T3 Code, built to bring useful, watch-friendly features to Amazfit watches.
+T3 Watch is an independent companion app for T3 Code, built to bring useful, watch-friendly features to Amazfit watches.
 
-This is an independent community project and is not affiliated with T3 Tools. Preview components and the demo build are derived from the MIT-licensed [T3 Code repository](https://github.com/devarshishimpi/t3code). T3Zepp is licensed under AGPL-3.0; see [LICENSE](LICENSE).
+This is an independent community project and is not affiliated with T3 Tools. Preview components and the demo build are derived from the MIT-licensed [T3 Code repository](https://github.com/devarshishimpi/t3code). T3 Watch is licensed under AGPL-3.0; see [LICENSE](LICENSE).
 
-- **Public gateway:** [t3zepp.devarshi.dev](https://t3zepp.devarshi.dev)
-- **Pairing dashboard:** [t3zepp.devarshi.dev/pair](https://t3zepp.devarshi.dev/pair)
+- **Public gateway:** [t3watch.devarshi.dev](https://t3watch.devarshi.dev)
+- **Pairing dashboard:** [t3watch.devarshi.dev/pair](https://t3watch.devarshi.dev/pair)
 - **Source:** [github.com/devarshishimpi/t3zepp](https://github.com/devarshishimpi/t3zepp)
 
 ## What this project is
 
-T3Zepp brings T3 Code information and watch-ready features to your watch. The current build focuses on usage, limits, and other useful details at a glance.
+T3 Watch brings T3 Code information and watch-ready features to your watch. The current build focuses on usage, limits, and other useful details at a glance.
 
 The project aims to support:
 
@@ -53,9 +53,9 @@ The public gateway supports pairing codes and persistent device keys, so users d
 
 ## Install and pair
 
-Most people can use the public Zepp Store release and the hosted proxy. The app is already configured to use **[t3zepp.devarshi.dev](https://t3zepp.devarshi.dev)**, so you do not need to build the app or deploy a Worker.
+Most people can use the public Zepp Store release and the hosted proxy. The app is already configured to use **[t3watch.devarshi.dev](https://t3watch.devarshi.dev)**, so you do not need to build the app or deploy a Worker.
 
-1. Install T3Zepp from the Zepp Store. The landing page's **Install T3Zepp** button opens the setup guide.
+1. Install T3 Watch from the Zepp Store. The landing page's **Install T3 Watch** button opens the setup guide.
 2. Make your T3 Code server reachable over HTTPS. T3 Code listens on port 3773 by default; for a quick Cloudflare Tunnel, run:
 
    ```sh
@@ -66,12 +66,12 @@ Most people can use the public Zepp Store release and the hosted proxy. The app 
 3. In a terminal with the `t3` CLI, create a read-only session token:
 
    ```sh
-   t3 auth session issue --scope diagnostics:read --scope orchestration:read --ttl 365d --label "T3Zepp" --token-only
+   t3 auth session issue --scope diagnostics:read --scope orchestration:read --ttl 365d --label "T3 Watch" --token-only
    ```
 
    Keep the token private. You can list or revoke sessions with `t3 auth session list` and `t3 auth session revoke <session-id>`.
-4. Open the [pairing dashboard](https://t3zepp.devarshi.dev/pair), enter your T3 Code HTTPS URL and token, and generate a pairing code.
-5. In Zepp, open T3Zepp's settings for your watch, enter the pairing code, and save. The phone exchanges it for a device key; open T3Zepp on the watch and tap **Refresh**.
+4. Open the [pairing dashboard](https://t3watch.devarshi.dev/pair), enter your T3 Code HTTPS URL and token, and generate a pairing code.
+5. In Zepp, open T3 Watch's settings for your watch, enter the pairing code, and save. The phone exchanges it for a device key; open T3 Watch on the watch and tap **Refresh**.
 
 The public proxy stores the server URL and scoped token for the paired device. The watch receives a separate device key, not your T3 Code token. You can update the server URL or revoke the device key from the pairing dashboard.
 
@@ -120,7 +120,7 @@ For direct, stateless use, it can instead receive a T3 Code URL and scoped token
 
 ## Self-host the proxy Worker (optional)
 
-The public proxy at `https://t3zepp.devarshi.dev` is the recommended option. Self-host only if you want to operate your own proxy. You need a Cloudflare account, a D1 database, a public HTTPS/WSS address for your T3 Code server, and the Wrangler CLI. From the repository root:
+The public proxy at `https://t3watch.devarshi.dev` is the recommended option. Self-host only if you want to operate your own proxy. You need a Cloudflare account, a D1 database, a public HTTPS/WSS address for your T3 Code server, and the Wrangler CLI. From the repository root:
 
 ```sh
 npm install
@@ -138,7 +138,7 @@ npm run deploy:worker
 
 The checked-in Wrangler config contains the public project's domain and existing D1 identifier. Replace those values with your own before deploying a self-hosted copy. For a private single-tenant deployment, configure `T3_BASE_URL`, `T3_ACCESS_TOKEN`, and `WORKER_ACCESS_KEY` as Worker secrets. Do not commit `.dev.vars` or secret values. `worker/.dev.vars.example` is a placeholder template for local development.
 
-`npm run deploy:worker` builds and deploys the Astro static pages and Worker together; it uses the D1 database configured in Wrangler and does not create another database. The watch phone service currently points to `https://t3zepp.devarshi.dev` in `app/app-side/index.js`, and the Astro pages contain the public project URLs. To use a self-hosted Worker end to end, update those app and page URLs to your hostname, rebuild and reinstall the watch app, and configure your Wrangler custom domain. The app's stored `workerUrl` key is not currently a user-facing setting.
+`npm run deploy:worker` builds and deploys the Astro static pages and Worker together; it uses the D1 database configured in Wrangler and does not create another database. The watch phone service currently points to `https://t3watch.devarshi.dev` in `app/app-side/index.js`, and the Astro pages contain the public project URLs. To use a self-hosted Worker end to end, update those app and page URLs to your hostname, rebuild and reinstall the watch app, and configure your Wrangler custom domain. The app's stored `workerUrl` key is not currently a user-facing setting.
 
 ## Development
 
@@ -166,6 +166,10 @@ The site uses Astro for its static pages, Tailwind CSS for shared utilities, and
 ## Security and privacy
 
 Use a read-only T3 Code session limited to `diagnostics:read` and `orchestration:read`. The watch does not receive the T3 Code session token and cannot access chat history, files, or tools. The phone stores the device key needed to authenticate to the gateway. Keep session tokens and device keys private, and revoke them when no longer needed.
+
+## Feedback & Support
+
+If you encounter any issues or have suggestions, please feel free to contact `me@devarshi.dev` or open an issue on [GitHub](https://github.com/devarshishimpi/t3zepp/issues).
 
 ## References
 
