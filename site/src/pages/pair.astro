@@ -7,27 +7,28 @@ import "../styles/rounded-ui.css";
 ---
 
 <SiteLayout
-  title="Pair T3 Watch with T3 Code | Setup"
-  description="Pair your Amazfit watch with T3 Watch, connect a T3 Code server, and manage its revocable device key."
+  title="Pair P3 Code | Device Setup"
+  description="Pair your compatible Zepp OS watch with P3 Code (Portable 3 Code), connect a T3 Code server, and manage its revocable device key."
   noindex={true}
 >
   <SiteNav page="pair" />
 
   <main class="container">
     <header>
-      <div class="page-kicker">DEVICE SETUP / T3 CODE</div>
+      <div class="page-kicker">DEVICE SETUP / PAIRING</div>
       <h1>
         Connect once.
         <br />
         <em>Check in by wrist.</em>
       </h1>
       <p class="lead">
-        Connect T3 Watch to your T3 Code server on Amazfit T-Rex 3 through the
-        public gateway at <strong>t3watch.devarshi.dev</strong>. It stores your
-        server URL and scoped read-only session token in its Cloudflare D1
-        device record so it can read usage. The token is not sent to the watch;
-        use a gateway you trust and revoke the token when needed. Your watch
-        receives a separate revocable key. Self-hosting the proxy is optional.
+        Connect P3 Code (Portable 3 Code) on compatible watches (Amazfit T-Rex 3,
+        Amazfit Bip 6) to your T3 Code server through the public gateway at{" "}
+        <strong>p3code.devarshi.dev</strong>. It stores your server URL and
+        scoped read-only session token in its Cloudflare D1 device record so it
+        can read usage. The token is not sent to the watch; use a gateway you
+        trust and revoke the token when needed. Your watch receives a separate
+        revocable key. Self-hosting the proxy is optional.
       </p>
     </header>
 
@@ -277,8 +278,8 @@ import "../styles/rounded-ui.css";
       <div class="aside-note">
         <i aria-hidden="true"></i>
         <span>
-          Only T-Rex 3 compatibility is confirmed. Other watch models are
-          illustrative.
+          Compatible with Amazfit T-Rex 3 and Amazfit Bip 6 (Zepp OS 4.0+).
+          Other watch models are illustrative.
         </span>
       </div>
     </aside>

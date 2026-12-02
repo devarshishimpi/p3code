@@ -2,15 +2,15 @@
   "configVersion": "v3",
   "app": {
     "appId": 1135778,
-    "appName": "T3 Watch",
+    "appName": "P3 Code",
     "appType": "app",
     "version": {
-      "code": 18,
-      "name": "0.1.8"
+      "code": 19,
+      "name": "0.1.9"
     },
     "icon": "icon.png",
     "vender": "personal",
-    "description": "T3 Code companion for Amazfit.\n\nBring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.\n\nFeedback & Support:\nIf you encounter any issues or have suggestions, please feel free to contact me at me@devarshi.dev."
+    "description": "Portable 3 Code — usage, token, and quota monitor for your wrist.\n\nP3 Code (Portable 3 Code) brings cost summaries, token totals, multi-provider usage trends, top model breakdowns, and provider quota windows to your watch. Compatible with T3 Code servers and Zepp OS 4.0+ watches including Amazfit T-Rex 3 and Amazfit Bip 6.\n\nZepp App Dependency & Offline Behavior:\nP3 Code depends on an active Bluetooth connection to the Zepp App on your paired phone (with internet access) to fetch live data from the gateway. When disconnected or when a sync fails, the watch degrades gracefully by continuing to display your last cached usage snapshot labeled CACHED or SYNC ERR; if no cached snapshot exists yet, it displays PHONE LINK REQUIRED or REFRESH FAILED until reconnected.\n\nPrivacy Policy & Data Handling:\nhttps://p3code.devarshi.dev/privacy\nP3 Code uses a scoped read-only session token (diagnostics:read, orchestration:read) and your server URL, routed through the hosted gateway at p3code.devarshi.dev (Cloudflare Workers/D1), to return aggregated usage summaries. You can delete stored gateway credentials anytime by revoking your device key at https://p3code.devarshi.dev/pair and revoking the session token in T3 Code.\n\nIndependent open-source project (AGPL-3.0), not affiliated with T3 Tools, Zepp Health, or Amazfit.\n\nFeedback & Support:\nIf you encounter any issues or have suggestions, please feel free to contact me at me@devarshi.dev."
   },
   "permissions": ["data:os.device.info", "device:os.local_storage"],
   "runtime": {
@@ -36,14 +36,17 @@
       "platforms": [
         { "name": "Amazfit T-Rex 3 Global", "deviceSource": 8716545, "st": "r", "sr": "w480" },
         { "name": "Amazfit T-Rex 3 China", "deviceSource": 8716544, "st": "r", "sr": "w480" },
-        { "name": "Amazfit T-Rex 3", "deviceSource": 8716547, "st": "r", "sr": "w480" }
+        { "name": "Amazfit T-Rex 3", "deviceSource": 8716547, "st": "r", "sr": "w480" },
+        { "name": "Amazfit Bip 6", "deviceSource": 9765120, "st": "s", "sr": "w390" },
+        { "name": "Amazfit Bip 6 Global", "deviceSource": 9765121, "st": "s", "sr": "w390" },
+        { "name": "Amazfit Bip 6 China", "deviceSource": 10158337, "st": "s", "sr": "w390" }
       ],
       "designWidth": 480
     }
   },
   "i18n": {
     "en-US": {
-      "appName": "T3 Watch"
+      "appName": "P3 Code"
     }
   },
   "defaultLanguage": "en-US"

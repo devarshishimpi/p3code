@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "t3watch",
+  "name": "p3code",
   "main": "src/index.js",
   "compatibility_date": "2026-11-09",
   "workers_dev": true,
@@ -13,7 +13,7 @@
   },
   "routes": [
     {
-      "pattern": "t3watch.devarshi.dev",
+      "pattern": "p3code.devarshi.dev",
       "custom_domain": true
     }
   ],

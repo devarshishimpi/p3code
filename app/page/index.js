@@ -1,10 +1,12 @@
 import { BasePage } from "@zeppos/zml/base-page";
+import { getDeviceInfo, SCREEN_SHAPE_SQUARE } from "@zos/device";
 import { resetPageBrightTime, setPageBrightTime } from "@zos/display";
 import { readFileSync, writeFileSync } from "@zos/fs";
 import { KEY_DOWN, KEY_EVENT_CLICK, KEY_SELECT, KEY_UP, onKey } from "@zos/interaction";
 import { LocalStorage } from "@zos/storage";
 import { align, createWidget, event, prop, text_style, widget } from "@zos/ui";
 import { formatMoney, formatTokens, RANGE_ORDER } from "../shared/usage-view-model.js";
+import { createWatchLayout } from "../shared/watch-layout.js";
 
 const CACHE_KEY = "t3_usage_cache";
 const CACHE_FILE = "t3_usage_cache.json";
@@ -39,7 +41,6 @@ function readLocalCache() {
       return { ...parsed, stale: true };
     }
   } catch {
-    // Ignore read errors
   }
   return null;
 }
@@ -60,7 +61,6 @@ function writeLocalCache(data) {
       });
     } catch {}
   } catch {
-    // Ignore write errors
   }
 }
 
@@ -80,10 +80,21 @@ const C = {
 
 const RANGE_LABELS = { "24h": "24H", "7d": "7D", "30d": "30D", "90d": "90D" };
 const MODE_LABELS = { cost: "Cost", tokens: "Tokens", limits: "Limits" };
-const CONTROL_RADIUS = 12;
 const PAGE_BRIGHT_TIME_MS = 35_000;
 const USAGE_REQUEST_TIMEOUT_MS = 30_000;
 let activeContainer = null;
+
+function readDeviceLayout() {
+  try {
+    const info = getDeviceInfo();
+    const width = Number(info?.width) || 480;
+    const height = Number(info?.height) || 480;
+    const isSquare = info?.screenShape === SCREEN_SHAPE_SQUARE || width !== height;
+    return createWatchLayout({ width, height, isSquare });
+  } catch {
+    return createWatchLayout();
+  }
+}
 
 function makeWidget(type, params) {
   return activeContainer ? activeContainer.createWidget(type, params) : createWidget(type, params);
@@ -242,44 +253,95 @@ function setVisible(target, visible) {
 
 Page(
   BasePage({
-    state: { range: "24h", viewRange: null, mode: "cost", view: null, busy: false, refreshFailed: false, errorMessage: "", limitWindows: [], snapshot: null, snapshotRequest: null, pendingRange: null },
+    state: { range: "24h", viewRange: null, mode: "cost", view: null, busy: false, refreshFailed: false, errorMessage: "", limitWindows: [], snapshot: null, snapshotRequest: null, pendingRange: null, layout: null },
     build() {
+      const layout = readDeviceLayout();
+      this.state.layout = layout;
       setPageBrightTime({ brightTime: PAGE_BRIGHT_TIME_MS });
-      createWidget(widget.FILL_RECT, { x: 0, y: 0, w: 480, h: 480, color: C.bg });
-      this.state.content = createWidget(widget.VIEW_CONTAINER, { x: 0, y: 0, w: 480, h: 480, scroll_enable: 1 });
+      createWidget(widget.FILL_RECT, { x: 0, y: 0, w: layout.width, h: layout.height, color: C.bg });
+      this.state.content = createWidget(widget.VIEW_CONTAINER, { x: 0, y: 0, w: layout.width, h: layout.height, scroll_enable: 1 });
       activeContainer = this.state.content;
-      makeWidget(widget.FILL_RECT, { x: 0, y: 0, w: 480, h: 176, color: C.bg });
-      this.state.rangeBg = makeWidget(widget.FILL_RECT, { x: 84, y: 68, w: 132, h: 48, radius: CONTROL_RADIUS, color: C.panel });
-      this.state.rangeButton = makeText(84, 68, 132, 48, "24H", 24, C.white, align.CENTER_H);
+      makeWidget(widget.FILL_RECT, { x: 0, y: 0, w: layout.width, h: layout.topBackdropHeight, color: C.bg });
+      this.state.rangeBg = makeWidget(widget.FILL_RECT, {
+        x: layout.rangeButton.x, y: layout.rangeButton.y, w: layout.rangeButton.w, h: layout.rangeButton.h,
+        radius: layout.controlRadius, color: C.panel,
+      });
+      this.state.rangeButton = makeText(
+        layout.rangeButton.x, layout.rangeButton.y, layout.rangeButton.w, layout.rangeButton.h,
+        "24H", layout.rangeButton.textSize, C.white, align.CENTER_H,
+      );
       this.state.rangeButton.addEventListener(event.CLICK_UP, () => this.cycleRange());
-      this.state.refreshBg = makeWidget(widget.FILL_RECT, { x: 264, y: 68, w: 132, h: 48, radius: CONTROL_RADIUS, color: C.panel });
-      this.state.refreshButton = makeText(264, 68, 132, 48, "REFRESH", 18, C.white, align.CENTER_H);
+      this.state.refreshBg = makeWidget(widget.FILL_RECT, {
+        x: layout.refreshButton.x, y: layout.refreshButton.y, w: layout.refreshButton.w, h: layout.refreshButton.h,
+        radius: layout.controlRadius, color: C.panel,
+      });
+      this.state.refreshButton = makeText(
+        layout.refreshButton.x, layout.refreshButton.y, layout.refreshButton.w, layout.refreshButton.h,
+        "REFRESH", layout.refreshButton.textSize, C.white, align.CENTER_H,
+      );
       this.state.refreshButton.addEventListener(event.CLICK_UP, () => this.refresh(this.state.range));
 
-      this.state.modeGroup = this.makeSegmentGroup(60, 132, 360, 52, ["cost", "tokens", "limits"], MODE_LABELS, this.state.mode, (mode) => this.selectMode(mode));
+      this.state.modeGroup = this.makeSegmentGroup(
+        layout.modeGroup.x, layout.modeGroup.y, layout.modeGroup.w, layout.modeGroup.h,
+        ["cost", "tokens", "limits"], MODE_LABELS, this.state.mode, (mode) => this.selectMode(mode),
+      );
       activeContainer = this.state.content;
-      this.state.metricLabel = makeText(32, 200, 416, 32, "TOTAL COST", 23, C.muted, align.CENTER_H);
-      this.state.metricValue = makeText(32, 234, 416, 82, "-", 76, C.white, align.CENTER_H);
-      this.state.metricCaption = makeText(32, 304, 416, 64, "- sessions  ·  - tokens", 23, C.muted, align.CENTER_H, text_style.WRAP);
+      this.state.metricLabel = makeText(
+        layout.metricLabel.x, layout.metricLabel.y, layout.metricLabel.w, layout.metricLabel.h,
+        "TOTAL COST", layout.metricLabel.textSize, C.muted, align.CENTER_H,
+      );
+      this.state.metricValue = makeText(
+        layout.metricValue.x, layout.metricValue.y, layout.metricValue.w, layout.metricValue.h,
+        "-", layout.metricValue.textSize, C.white, align.CENTER_H,
+      );
+      this.state.metricCaption = makeText(
+        layout.metricCaption.x, layout.metricCaption.y, layout.metricCaption.w, layout.metricCaption.h,
+        "- sessions  ·  - tokens", layout.metricCaption.textSize, C.muted, align.CENTER_H, text_style.WRAP,
+      );
+      this.state.limitsStatus = makeText(
+        layout.limitsStatus.x, layout.limitsStatus.y, layout.limitsStatus.w, layout.limitsStatus.h,
+        "", layout.limitsStatus.textSize, C.muted, align.CENTER_H,
+      );
 
-      this.state.chartTitle = makeText(72, 394, 160, 34, "COST TREND", 24, C.white);
-      this.state.chartScale = makeText(236, 394, 172, 34, "PEAK", 18, C.muted, align.RIGHT);
-      this.state.chartStart = makeText(58, 768, 160, 30, "24H AGO", 20, C.muted);
-      this.state.chartEnd = makeText(262, 768, 160, 30, "NOW", 20, C.muted, align.RIGHT);
-      this.state.chartCanvas = makeWidget(widget.CANVAS, { x: 40, y: 548, w: 400, h: 210 });
-      this.state.chartLegend = Array.from({ length: 4 }, (_, index) => {
-        const x = index % 2 === 0 ? 56 : 256;
-        const y = 478 + Math.floor(index / 2) * 32;
-        const dot = makeWidget(widget.FILL_RECT, { x, y: y + 8, w: 14, h: 14, radius: 7, color: C.other });
-        const label = makeText(x + 22, y, 160, 30, "Other", 20, C.muted);
-        return { dot, label, x, y };
+      this.state.chartTitle = makeText(
+        layout.chartTitle.x, layout.chartTitle.y, layout.chartTitle.w, layout.chartTitle.h,
+        "COST TREND", layout.chartTitle.textSize, C.white, align.CENTER_H,
+      );
+      this.state.chartScale = makeText(
+        layout.chartScale.x, layout.chartScale.y, layout.chartScale.w, layout.chartScale.h,
+        "PEAK", layout.chartScale.textSize, C.muted, align.CENTER_H,
+      );
+      this.state.chartStart = makeText(
+        layout.chartStart.x, layout.chartStart.y, layout.chartStart.w, layout.chartStart.h,
+        "24H AGO", layout.chartStart.textSize, C.muted, align.LEFT,
+      );
+      this.state.chartEnd = makeText(
+        layout.chartEnd.x, layout.chartEnd.y, layout.chartEnd.w, layout.chartEnd.h,
+        "NOW", layout.chartEnd.textSize, C.muted, align.RIGHT,
+      );
+      this.state.chartCanvas = makeWidget(widget.CANVAS, {
+        x: layout.chartCanvas.x, y: layout.chartCanvas.y, w: layout.chartCanvas.w, h: layout.chartCanvas.h,
+      });
+      this.state.chartLegend = layout.chartLegend.map((item) => {
+        const dot = makeWidget(widget.FILL_RECT, {
+          x: item.dotX, y: item.dotY, w: item.dotSize, h: item.dotSize,
+          radius: Math.floor(item.dotSize / 2), color: C.other,
+        });
+        const label = makeText(
+          item.labelX, item.labelY, item.labelW, item.labelH,
+          "Other", item.textSize, C.muted,
+        );
+        return { dot, label, ...item };
       });
 
       this.state.rows = [];
       this.state.scrollPos = 0;
-      this.state.contentHeight = 480;
+      this.state.contentHeight = layout.height;
       this.state.rowCards = [];
-      this.state.rowsTitle = makeText(56, 826, 368, 44, "TOP MODELS", 30, C.white);
+      this.state.rowsTitle = makeText(
+        layout.rowsTitle.x, layout.rowsTitle.y, layout.rowsTitle.w, layout.rowsTitle.h,
+        "TOP MODELS", layout.rowsTitle.textSize, C.white, align.CENTER_H,
+      );
       activeContainer = null;
 
       updateText(this.state.rangeButton, RANGE_LABELS[this.state.range]);
@@ -291,23 +353,26 @@ Page(
         callback: (key, keyEvent) => {
           if (keyEvent !== KEY_EVENT_CLICK) return false;
           if (key === KEY_SELECT) { this.refresh(this.state.range); return true; }
-          if (key === KEY_UP) { this.scrollContent(-72); return true; }
-          if (key === KEY_DOWN) { this.scrollContent(72); return true; }
+          if (key === KEY_UP) { this.scrollContent(-layout.scrollStep); return true; }
+          if (key === KEY_DOWN) { this.scrollContent(layout.scrollStep); return true; }
           return false;
         },
       });
       const cached = readLocalCache();
       if (cached) {
         this.applyPayload(cached, this.state.range);
+      } else {
+        this.loadCachedSnapshot();
       }
       this.refresh(this.state.range);
     },
     makeSegmentGroup(x, y, w, h, keys, labels, selected, onSelect) {
-      const track = makeWidget(widget.FILL_RECT, { x, y, w, h, radius: CONTROL_RADIUS, color: C.panelMuted });
-      const active = makeWidget(widget.FILL_RECT, { x: x + 2, y: y + 2, w: Math.floor(w / keys.length) - 4, h: h - 4, radius: 10, color: C.active });
+      const layout = this.state.layout;
+      const track = makeWidget(widget.FILL_RECT, { x, y, w, h, radius: layout.controlRadius, color: C.panelMuted });
+      const active = makeWidget(widget.FILL_RECT, { x: x + 2, y: y + 2, w: Math.floor(w / keys.length) - 4, h: h - 4, radius: layout.activeRadius, color: C.active });
       const cells = keys.map((key, index) => {
         const cellWidth = w / keys.length;
-        const text = makeText(x + index * cellWidth, y + 1, cellWidth, h - 2, labels[key], 24, C.muted, align.CENTER_H);
+        const text = makeText(x + index * cellWidth, y + 1, cellWidth, h - 2, labels[key], layout.modeGroup.textSize, C.muted, align.CENTER_H);
         text.addEventListener(event.CLICK_UP, () => onSelect(key));
         return { key, text };
       });
@@ -320,11 +385,13 @@ Page(
       for (const cell of group.cells) cell.text.setProperty(prop.COLOR, cell.key === selected ? C.white : C.muted);
     },
     makeRow(y) {
-      const title = makeText(68, y, 344, 104, "", 26, C.white, align.LEFT, text_style.WRAP);
-      const value = makeText(68, y + 80, 344, 46, "", 32, C.white);
-      const detail = makeText(68, y + 132, 344, 56, "", 22, C.muted, align.LEFT, text_style.WRAP);
-      const track = makeWidget(widget.FILL_RECT, { x: 68, y: y + 204, w: 344, h: 12, radius: 6, color: C.grid });
-      const fill = makeWidget(widget.FILL_RECT, { x: 68, y: y + 204, w: 1, h: 12, radius: 6, color: C.chart });
+      const layout = this.state.layout;
+      const barRadius = Math.floor(layout.rowBarHeight / 2);
+      const title = makeText(layout.rowX, y, layout.rowWidth, 96, "", layout.rowTitleTextSize, C.white, align.LEFT, text_style.WRAP);
+      const value = makeText(layout.rowX, y + 72, layout.rowWidth, 42, "", layout.rowValueTextSize, C.white);
+      const detail = makeText(layout.rowX, y + 120, layout.rowWidth, 52, "", layout.rowDetailTextSize, C.muted, align.LEFT, text_style.WRAP);
+      const track = makeWidget(widget.FILL_RECT, { x: layout.rowX, y: y + 184, w: layout.rowWidth, h: layout.rowBarHeight, radius: barRadius, color: C.grid });
+      const fill = makeWidget(widget.FILL_RECT, { x: layout.rowX, y: y + 184, w: 1, h: layout.rowBarHeight, radius: barRadius, color: C.chart });
       return { title, value, detail, track, fill };
     },
     async selectMode(mode) {
@@ -438,13 +505,15 @@ Page(
       this.updateChart();
     },
     applyLayout() {
+      const layout = this.state.layout;
       const limits = this.state.mode === "limits";
       const hasView = Boolean(this.state.view);
       const hasChart = !limits && hasView && !this.state.pendingRange;
       const showSummary = !limits || !hasView || Boolean(this.state.pendingRange);
-      const modeY = 132;
-      const modeX = 44;
-      const modeWidth = 392;
+      const showLimitsStatus = limits && hasView && !this.state.pendingRange && (this.state.view.stale || this.state.refreshFailed);
+      const modeY = layout.modeGroup.y;
+      const modeX = layout.modeGroup.x;
+      const modeWidth = layout.modeGroup.w;
       this.state.modeGroup.x = modeX;
       this.state.modeGroup.w = modeWidth;
       this.state.modeGroup.y = modeY;
@@ -460,21 +529,22 @@ Page(
       setVisible(this.state.chartStart, hasChart);
       setVisible(this.state.chartEnd, hasChart);
       setVisible(this.state.chartCanvas, hasChart);
+      setVisible(this.state.limitsStatus, showLimitsStatus);
       for (const item of this.state.chartLegend) {
         setVisible(item.dot, hasChart);
         setVisible(item.label, hasChart);
       }
       setVisible(this.state.rowsTitle, !limits && hasView && !this.state.pendingRange && this.state.rows.some((item) => item.model));
       for (const target of [this.state.metricLabel, this.state.metricValue, this.state.metricCaption]) setVisible(target, showSummary);
-      if (limits && hasView) this.state.chartCanvas.clear({ x: 0, y: 0, w: 400, h: 210 });
+      if (limits && hasView) this.state.chartCanvas.clear({ x: 0, y: 0, w: layout.chartCanvas.w, h: layout.chartCanvas.h });
       if (!hasView) {
-        setChildMore(this.state.metricLabel, { x: 32, y: 200, w: 416, h: 32, text_size: 22 });
-        setChildMore(this.state.metricValue, { x: 32, y: 234, w: 416, h: 48, text_size: 34 });
-        setChildMore(this.state.metricCaption, { x: 32, y: 290, w: 416, h: 74, text_size: 20, text_style: text_style.WRAP });
+        setChildMore(this.state.metricLabel, { x: layout.emptyMetricLabel.x, y: layout.emptyMetricLabel.y, w: layout.emptyMetricLabel.w, h: layout.emptyMetricLabel.h, text_size: layout.emptyMetricLabel.textSize });
+        setChildMore(this.state.metricValue, { x: layout.emptyMetricValue.x, y: layout.emptyMetricValue.y, w: layout.emptyMetricValue.w, h: layout.emptyMetricValue.h, text_size: layout.emptyMetricValue.textSize });
+        setChildMore(this.state.metricCaption, { x: layout.emptyMetricCaption.x, y: layout.emptyMetricCaption.y, w: layout.emptyMetricCaption.w, h: layout.emptyMetricCaption.h, text_size: layout.emptyMetricCaption.textSize, text_style: text_style.WRAP });
       } else if (!limits) {
-        setChildMore(this.state.metricLabel, { x: 32, y: 200, w: 416, h: 32, text_size: 23 });
-        setChildMore(this.state.metricValue, { x: 32, y: 234, w: 416, h: 82, text_size: 76 });
-        setChildMore(this.state.metricCaption, { x: 32, y: 320, w: 416, h: 64, text_size: 19, text_style: text_style.WRAP });
+        setChildMore(this.state.metricLabel, { x: layout.metricLabel.x, y: layout.metricLabel.y, w: layout.metricLabel.w, h: layout.metricLabel.h, text_size: layout.metricLabel.textSize });
+        setChildMore(this.state.metricValue, { x: layout.metricValue.x, y: layout.metricValue.y, w: layout.metricValue.w, h: layout.metricValue.h, text_size: layout.metricValue.textSize });
+        setChildMore(this.state.metricCaption, { x: layout.metricCaption.x, y: layout.metricCaption.y, w: layout.metricCaption.w, h: layout.metricCaption.h, text_size: layout.metricCaption.textSize, text_style: text_style.WRAP });
       }
     },
     updateMetrics() {
@@ -484,6 +554,7 @@ Page(
         updateText(this.state.metricLabel, `LOADING ${RANGE_LABELS[this.state.pendingRange]}`);
         updateText(this.state.metricValue, "Loading");
         updateText(this.state.metricCaption, "Preparing usage data");
+        updateText(this.state.limitsStatus, "");
         return;
       }
       if (!view) {
@@ -492,10 +563,22 @@ Page(
         updateText(this.state.metricCaption, this.state.busy ? "Fetching usage data" : this.state.refreshFailed
           ? (this.state.errorMessage || "Check the phone link and Worker settings, then retry").slice(0, 70)
           : "Connect the phone app to the Worker, then refresh");
+        updateText(this.state.limitsStatus, "");
         return;
       }
       const freshness = view.stale ? "CACHED" : this.state.refreshFailed ? "SYNC ERR" : "";
-      if (this.state.mode === "limits") return;
+      if (this.state.mode === "limits") {
+        const limitStatus = this.state.busy
+          ? (view.stale ? "SYNCING · CACHED" : "SYNCING")
+          : view.stale
+            ? "CACHED · OFFLINE"
+            : this.state.refreshFailed
+              ? "SYNC ERR · CACHED"
+              : "";
+        updateText(this.state.limitsStatus, limitStatus);
+        return;
+      }
+      updateText(this.state.limitsStatus, "");
       const isCost = this.state.mode === "cost";
       const noUsage = view.totals.records === 0 && view.totals.sessions === 0 && view.totals.tokens === 0;
       updateText(this.state.metricLabel, isCost ? "TOTAL COST" : "TOKENS");
@@ -522,41 +605,60 @@ Page(
       this.updateRowCards();
     },
     scrollContent(delta) {
-      const max = Math.max(0, this.state.contentHeight - 480);
+      const max = Math.max(0, this.state.contentHeight - this.state.layout.height);
       const nativePosition = this.state.content.pos_y;
       if (typeof nativePosition === "number" && Number.isFinite(nativePosition)) this.state.scrollPos = nativePosition;
       this.state.scrollPos = Math.max(0, Math.min(max, (this.state.scrollPos || 0) + delta));
       this.state.content.pos_y = this.state.scrollPos;
     },
     updateRowCards() {
+      const layout = this.state.layout;
       const limits = this.state.mode === "limits";
       const hasChart = !limits && Boolean(this.state.view) && !this.state.pendingRange;
+      const hasLimitsStatus = limits && Boolean(this.state.view) && !this.state.pendingRange && (this.state.view.stale || this.state.refreshFailed);
       const modelCount = this.state.rows.filter((item) => item.model).length;
-      const rowStart = limits ? 204 : hasChart ? 882 : 446;
+      const rowStart = limits
+        ? (hasLimitsStatus ? layout.rowStartLimitsStatus : layout.rowStartLimits)
+        : hasChart
+          ? layout.rowStartHasChart
+          : layout.rowStartNoChart;
       updateText(this.state.rowsTitle, `TOP MODELS · ${modelCount}`);
-      setChildMore(this.state.rowsTitle, { x: 56, y: 826, w: 368, h: 44, text_size: 30 });
+      setChildMore(this.state.rowsTitle, {
+        x: layout.rowsTitle.x, y: layout.rowsTitle.y, w: layout.rowsTitle.w, h: layout.rowsTitle.h,
+        text_size: layout.rowsTitle.textSize,
+      });
       setVisible(this.state.rowsTitle, !limits && modelCount > 0 && !this.state.pendingRange);
+      const barRadius = Math.floor(layout.rowBarHeight / 2);
       let cursorY = rowStart;
       let rowsEnd = rowStart;
       this.state.rowCards.forEach((card, index) => {
         const item = this.state.rows[index];
         const visible = Boolean(item) && !this.state.pendingRange;
         const y = visible ? cursorY : rowStart;
+        const titleLength = item?.title?.length || 0;
+        const wrapThreshold = layout.rowWidth < 330 ? 20 : 22;
+        const longThreshold = layout.rowWidth < 330 ? 38 : 42;
         const titleHeight = limits
-          ? (item?.title?.length > 42 ? 86 : item?.title?.length > 22 ? 58 : 34)
-          : (item?.title?.length > 40 ? 104 : item?.title?.length > 22 ? 78 : 48);
-        const valueY = limits ? y + titleHeight + 2 : y + titleHeight + 6;
-        const detailY = item?.value ? valueY + 52 : y + titleHeight + 12;
+          ? (titleLength > longThreshold ? 76 : titleLength > wrapThreshold ? 54 : 32)
+          : (titleLength > longThreshold ? 96 : titleLength > wrapThreshold ? 72 : 42);
+        const valueY = limits ? y + titleHeight + 2 : y + titleHeight + 4;
+        const detailY = item?.value ? valueY + 44 : y + titleHeight + 10;
         const hasDetail = Boolean(item?.detail);
-        const detailHeight = item?.detail?.length > 42 ? 80 : 56;
-        const barY = limits ? valueY + 58 : detailY + (hasDetail ? detailHeight : 0) + 16;
+        const detailHeight = (item?.detail?.length || 0) > longThreshold ? 72 : 50;
+        const barY = limits ? valueY + 48 : detailY + (hasDetail ? detailHeight : 0) + 12;
         const hasFill = Number.isFinite(item?.fillPercent);
-        const contentEnd = hasFill ? barY + 12 : hasDetail ? detailY + detailHeight : item?.value ? valueY + 46 : y + titleHeight;
-        const rowHeight = contentEnd - y + (limits ? 24 : 28);
-        setChildMore(card.title, { x: 68, y, w: 344, h: titleHeight, text_size: 26, text_style: text_style.WRAP });
-        setChildMore(card.value, { x: 68, y: valueY, w: 344, h: 46, text_size: 32 });
-        setChildMore(card.detail, { x: 68, y: detailY, w: 344, h: detailHeight, text_size: 22, text_style: text_style.WRAP });
-        setChildMore(card.track, { x: 68, y: barY, w: 344, h: 12, radius: 6, color: C.grid });
+        const contentEnd = hasFill
+          ? barY + layout.rowBarHeight
+          : hasDetail
+            ? detailY + detailHeight
+            : item?.value
+              ? valueY + 42
+              : y + titleHeight;
+        const rowHeight = contentEnd - y + (limits ? layout.limitRowPadding : layout.modelRowPadding);
+        setChildMore(card.title, { x: layout.rowX, y, w: layout.rowWidth, h: titleHeight, text_size: layout.rowTitleTextSize, text_style: text_style.WRAP });
+        setChildMore(card.value, { x: layout.rowX, y: valueY, w: layout.rowWidth, h: 42, text_size: layout.rowValueTextSize });
+        setChildMore(card.detail, { x: layout.rowX, y: detailY, w: layout.rowWidth, h: detailHeight, text_size: layout.rowDetailTextSize, text_style: text_style.WRAP });
+        setChildMore(card.track, { x: layout.rowX, y: barY, w: layout.rowWidth, h: layout.rowBarHeight, radius: barRadius, color: C.grid });
         setVisible(card.title, visible);
         setVisible(card.value, visible && Boolean(item.value));
         setVisible(card.detail, visible && hasDetail);
@@ -569,37 +671,48 @@ Page(
         if (hasFill) {
           const fillPercent = Math.max(0, Math.min(100, item.fillPercent));
           setChildMore(card.fill, {
-            x: 68,
+            x: layout.rowX,
             y: barY,
-            w: Math.max(1, Math.round(344 * fillPercent / 100)),
-            h: 12,
-            radius: 6,
+            w: Math.max(1, Math.round(layout.rowWidth * fillPercent / 100)),
+            h: layout.rowBarHeight,
+            radius: barRadius,
             color: item.color || C.chart,
           });
         }
         if (visible) {
           rowsEnd = y + rowHeight;
-          cursorY = rowsEnd + 22;
+          cursorY = rowsEnd + layout.rowGap;
         }
       });
-      this.state.contentHeight = Math.max(hasChart ? 930 : 480, rowsEnd + 140);
+      this.state.contentHeight = Math.max(
+        hasChart ? layout.minContentHeightWithChart : layout.height,
+        rowsEnd + layout.bottomContentPad,
+      );
     },
     updateChart() {
       const view = this.state.view;
       if (!view || this.state.mode === "limits") return;
+      const layout = this.state.layout;
+      const chartBox = layout.chartCanvas;
+      const plotW = chartBox.w - 1;
+      const plotTop = chartBox.topPad;
+      const plotBottom = chartBox.h - chartBox.bottomPad;
+      const plotH = Math.max(1, plotBottom - plotTop);
       const chart = view.charts[this.state.mode];
       const series = chart?.series || [];
       const bucketCount = series[0]?.values.length || 24;
       const max = chart?.peak || 0;
       const scale = max > 0 ? max : 1;
       updateText(this.state.chartScale, `PEAK ${this.state.mode === "tokens" ? formatTokens(max) : formatMoney(max)}`);
-      this.state.chartCanvas.clear({ x: 0, y: 0, w: 400, h: 210 });
+      this.state.chartCanvas.clear({ x: 0, y: 0, w: chartBox.w, h: chartBox.h });
       this.state.chartCanvas.setPaint({ color: C.grid, line_width: 1 });
-      for (const y of [34, 84, 134, 184]) {
-        this.state.chartCanvas.drawLine({ x1: 0, y1: y, x2: 399, y2: y });
+      const gridSteps = Math.max(2, chartBox.gridCount);
+      for (let gridIndex = 0; gridIndex < gridSteps; gridIndex += 1) {
+        const gy = Math.round(plotTop + (plotH * gridIndex) / (gridSteps - 1));
+        this.state.chartCanvas.drawLine({ x1: 0, y1: gy, x2: plotW, y2: gy });
       }
       if (series.length === 0) {
-        this.state.chartCanvas.drawLine({ x1: 0, y1: 184, x2: 399, y2: 184 });
+        this.state.chartCanvas.drawLine({ x1: 0, y1: plotBottom, x2: plotW, y2: plotBottom });
       }
       this.state.chartLegend.forEach((legend, index) => {
         const item = series[index];
@@ -609,13 +722,16 @@ Page(
         setVisible(legend.label, visible);
         const label = visible ? shortProviderName(item.provider) : "";
         const points = (item?.values || []).map((value, pointIndex) => ({
-          x: Math.round(pointIndex * 399 / Math.max(1, bucketCount - 1)),
-          y: 184 - Math.round((value / scale) * 150),
+          x: Math.round(pointIndex * plotW / Math.max(1, bucketCount - 1)),
+          y: plotBottom - Math.round((value / scale) * plotH),
         }));
-        setChildMore(legend.dot, { x: legend.x, y: legend.y + 8, w: 14, h: 14, radius: 7, color });
+        setChildMore(legend.dot, {
+          x: legend.dotX, y: legend.dotY, w: legend.dotSize, h: legend.dotSize,
+          radius: Math.floor(legend.dotSize / 2), color,
+        });
         updateText(legend.label, label);
         if (points.length < 2) return;
-        this.state.chartCanvas.setPaint({ color, line_width: 3 });
+        this.state.chartCanvas.setPaint({ color, line_width: chartBox.strokeWidth });
         for (let pointIndex = 1; pointIndex < points.length; pointIndex += 1) {
           const start = points[pointIndex - 1];
           const end = points[pointIndex];

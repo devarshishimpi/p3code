@@ -62,7 +62,7 @@ async function handlePair(e) {
       body: JSON.stringify({
         t3BaseUrl: document.getElementById("t3BaseUrl").value.trim(),
         t3AccessToken: document.getElementById("t3Token").value.trim(),
-        label: document.getElementById("label").value.trim() || "Amazfit watch",
+        label: document.getElementById("label").value.trim() || "Watch",
       }),
     });
     let data;
@@ -92,7 +92,7 @@ async function handlePair(e) {
     }
     status.className = "status-msg status-success";
     status.textContent =
-      "Pairing code generated! Type " + data.pairingCode + " in T3 Watch settings in Zepp.";
+      "Pairing code generated! Type " + data.pairingCode + " in P3 Code settings in Zepp.";
     showStatus(status);
   } catch (err) {
     status.className = "status-msg status-error";

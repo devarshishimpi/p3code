@@ -9,17 +9,17 @@ import "../styles/rounded-ui.css";
 ---
 
 <SiteLayout
-  title="Install T3 Watch | T3 Code watch companion"
-  description="Install the public T3 Watch app from the Zepp Store and connect it to your T3 Code server through the hosted proxy."
+  title="Install P3 Code | Watch companion setup"
+  description="Install the public P3 Code (Portable 3 Code) app from the Zepp Store and connect it to your T3 Code server through the hosted proxy."
 >
   <SiteNav page="install" />
   <main class="container">
     <header class="intro">
       <div class="eyebrow">Public app · Hosted proxy</div>
-      <h1>Install and connect T3 Watch.</h1>
+      <h1>Install and connect P3 Code.</h1>
       <p>
         Most people can install the public Zepp Store app and use the hosted
-        proxy at <strong>t3watch.devarshi.dev</strong>. You do not need to build
+        proxy at <strong>p3code.devarshi.dev</strong>. You do not need to build
         the app or run a proxy Worker yourself.
       </p>
       <div class="intro-actions">
@@ -33,13 +33,13 @@ import "../styles/rounded-ui.css";
       <div class="overview">
         <OverviewPanel
           label="Watch compatibility"
-          title="Amazfit T-Rex 3 · Zepp OS 4.0"
-          description="Compatibility is confirmed for this model and OS version."
+          title="Amazfit T-Rex 3 & Bip 6 · Zepp OS 4.0+"
+          description="Configured for both round and square Zepp OS 4.0+ watches. Depends on the Zepp App on your phone to sync."
         />
         <OverviewPanel
           label="What you need"
-          title="Zepp Store app · T3 Code · read-only token"
-          description="The public app already uses T3 Watch's hosted proxy. No source build or Worker setup is needed."
+          title="Zepp Store app · Zepp App · read-only token"
+          description="The public app uses the hosted gateway at p3code.devarshi.dev and falls back to cached data when disconnected."
         />
       </div>
     </header>
@@ -73,15 +73,15 @@ import "../styles/rounded-ui.css";
           <SetupStep id="step-install-app" number="01">
             <h3>Install the public watch app</h3>
             <p>
-              Install T3 Watch from the Zepp Store. The public release is ready
+              Install P3 Code from the Zepp Store. The public release is ready
               to use and already connects through{" "}
-              <strong>https://t3watch.devarshi.dev</strong>. You do not need
+              <strong>https://p3code.devarshi.dev</strong>. You do not need
               Node.js, the Zeus CLI, or a source build.
             </p>
             <p>
-              The landing page's <strong>Install T3 Watch</strong> button opens
+              The landing page's <strong>Install P3 Code</strong> button opens
               this guide. If you are already in Zepp, search the Zepp Store
-              for <strong>T3 Watch</strong>.
+              for <strong>P3 Code</strong>.
             </p>
           </SetupStep>
 
@@ -103,9 +103,9 @@ import "../styles/rounded-ui.css";
             <h3>Create a T3 Code read-only session token</h3>
             <p>
               In a terminal where the <code>t3</code> CLI is available, create a
-              scoped token for the data T3 Watch reads:
+              scoped token for the data P3 Code reads:
             </p>
-            <pre>t3 auth session issue --scope diagnostics:read --scope orchestration:read --ttl 365d --label "T3 Watch" --token-only</pre>
+            <pre>t3 auth session issue --scope diagnostics:read --scope orchestration:read --ttl 365d --label "P3 Code" --token-only</pre>
             <p>
               Keep this token private. Revoke it later with
               <code>t3 auth session revoke &lt;session-id&gt;</code>.
@@ -121,21 +121,30 @@ import "../styles/rounded-ui.css";
               </a>
               , enter your T3 Code server URL and session token, then generate
               a short-lived pairing code. This dashboard uses the public
-              T3 Watch proxy.
+              P3 Code proxy.
             </p>
             <p>
-              On your phone, open your watch’s page in Zepp, find T3 Watch in
+              On your phone, open your watch’s page in Zepp, find P3 Code in
               the app list, and open its settings. Enter the pairing code and
               save. The phone exchanges it for a device key and stores that
               key locally.
             </p>
             <p>
-              Open T3 Watch on the watch and tap <strong>Refresh</strong> to
+              Open P3 Code on the watch and tap <strong>Refresh</strong> to
               sync.
             </p>
           </SetupStep>
 
           <div class="notes">
+            <div class="note">
+              <strong class="note-title">Zepp App dependency &amp; offline fallback</strong>
+              P3 Code requires an active Bluetooth connection to the Zepp App
+              on your phone to fetch live updates. When disconnected or if a
+              sync fails, it keeps displaying your last cached snapshot labeled{" "}
+              <code>CACHED</code> or <code>SYNC ERR</code>, or shows{" "}
+              <code>PHONE LINK REQUIRED</code> / <code>REFRESH FAILED</code>{" "}
+              when no cache is stored yet.
+            </div>
             <div class="note">
               <strong class="note-title">When a tunnel URL changes</strong>
               Open the pairing dashboard and choose{" "}
@@ -148,10 +157,12 @@ import "../styles/rounded-ui.css";
               Use a T3 Code read-only session limited to{" "}
               <code>diagnostics:read</code> and
               <code>orchestration:read</code>. The watch receives a device key,
-              not your T3 Code session token. T3 Watch is an independent
-              community project and is not affiliated with T3 Tools. If you
-              prefer to run your own proxy or build the app from source, see
-              the optional{" "}
+              not your T3 Code session token. Read the{" "}
+              <a class="inline" href="/privacy">Privacy Policy</a> for data
+              scope, storage, deletion, and revocation details. P3 Code is an
+              independent community project and is not affiliated with T3 Tools,
+              Zepp Health, or Amazfit. If you prefer to run your own proxy or
+              build the app from source, see the optional{" "}
               <a class="inline" href="https://github.com/devarshishimpi/t3zepp#self-host-the-proxy-worker-optional">
                 self-hosting instructions
               </a>.
