@@ -27,7 +27,7 @@ async function getSocketTicket(origin, accessToken, fetchImpl) {
       headers: {
         authorization: `Bearer ${accessToken}`,
         "bypass-tunnel-reminder": "true",
-        "user-agent": "t3watch/0.1.8",
+        "user-agent": "p3code/0.1.9",
       },
     });
   } catch {
@@ -49,7 +49,7 @@ function connectSocket(origin, ticket, fetchImpl) {
     headers: {
       Upgrade: "websocket",
       "bypass-tunnel-reminder": "true",
-      "user-agent": "t3watch/0.1.8",
+      "user-agent": "p3code/0.1.9",
     },
   }).then((response) => {
     if (!response.webSocket) throw new Error(`T3 WebSocket upgrade failed (${response.status})`);

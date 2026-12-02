@@ -241,6 +241,7 @@
       .faq-list details[open] p{animation:faq-answer-enter 220ms cubic-bezier(.22,1,.36,1) both}
     }
     @media(max-width:760px){
+      .home-footer.footer:not(.is-at-page-end){display:none}
       .home-footer.footer{left:18px;right:18px;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;padding-top:10px}
       .home-footer .footer-copy{grid-column:1/-1;font-size: 12px}
       .home-footer .footer-links{grid-column:1/-1;justify-content:space-between;gap:8px}
@@ -332,7 +333,7 @@
     height: auto;
     max-height: none;
     padding-top: 86px;
-    padding-bottom: 176px;
+    padding-bottom: 86px;
   }
 
   .home-main .hero-content {

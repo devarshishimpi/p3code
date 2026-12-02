@@ -20,7 +20,7 @@ AppSettingsPage({
           },
           [
             Text({
-              text: "T3 Watch",
+              text: "P3 Code",
               style: {
                 color: "#ffffff",
                 fontSize: "20px",
@@ -30,7 +30,7 @@ AppSettingsPage({
               },
             }),
             Text({
-              text: "T3 Code companion for Amazfit.\n\nBring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
+              text: "Portable 3 Code — usage, token, and quota monitor for your wrist.\n\nCompatible with T3 Code servers and Zepp OS 4.0+ watches (Amazfit T-Rex 3, Amazfit Bip 6). Requires an active Zepp App connection to sync; shows cached data when disconnected.",
               style: {
                 color: "#a1a1aa",
                 fontSize: "13px",
@@ -112,7 +112,7 @@ AppSettingsPage({
             ),
             Link(
               {
-                source: "https://t3watch.devarshi.dev/pair",
+                source: "https://p3code.devarshi.dev/pair",
               },
               [
                 View(
@@ -157,7 +157,7 @@ AppSettingsPage({
               [
                 Link(
                   {
-                    source: "https://t3watch.devarshi.dev/pair",
+                    source: "https://p3code.devarshi.dev/pair",
                   },
                   [
                     Text(
@@ -169,7 +169,7 @@ AppSettingsPage({
                           textDecoration: "underline",
                         },
                       },
-                      "https://t3watch.devarshi.dev/pair",
+                      "https://p3code.devarshi.dev/pair",
                     ),
                   ],
                 ),
@@ -192,7 +192,7 @@ AppSettingsPage({
           },
           [
             Text({
-              text: "About",
+              text: "About & Privacy",
               style: {
                 color: "#f4f4f5",
                 fontSize: "14px",
@@ -201,7 +201,7 @@ AppSettingsPage({
               },
             }),
             Text({
-              text: "T3 Watch is an independent companion for T3 Code on Zepp OS 4.0. AGPL-3.0 licensed.\n\nFeedback & Support: me@devarshi.dev",
+              text: "P3 Code (Portable 3 Code) is an independent, AGPL-3.0 open-source companion compatible with T3 Code on Zepp OS 4.0+, not affiliated with T3 Tools, Zepp Health, or Amazfit.\n\nData & Privacy: Requests use a scoped read-only session token routed through the hosted gateway (p3code.devarshi.dev) to return aggregated usage summaries. Revoke your device key anytime on the pairing dashboard and revoke the session token in T3 Code.\n\nFeedback & Support: me@devarshi.dev",
               style: {
                 color: "#71717a",
                 fontSize: "12px",
@@ -209,6 +209,43 @@ AppSettingsPage({
                 marginBottom: "12px",
               },
             }),
+            Link(
+              {
+                source: "https://p3code.devarshi.dev/privacy",
+              },
+              [
+                View(
+                  {
+                    style: {
+                      background: "#27272a",
+                      borderRadius: "8px",
+                      padding: "10px 16px",
+                      marginBottom: "10px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxSizing: "border-box",
+                      width: "100%",
+                      textAlign: "center",
+                      cursor: "pointer",
+                    },
+                  },
+                  [
+                    Text(
+                      {
+                        style: {
+                          color: "#38bdf8",
+                          fontSize: "12px",
+                          fontWeight: "600",
+                          textAlign: "center",
+                        },
+                      },
+                      "Privacy Policy (p3code.devarshi.dev/privacy)",
+                    ),
+                  ],
+                ),
+              ],
+            ),
             Link(
               {
                 source: "https://github.com/devarshishimpi/t3zepp",

@@ -1,26 +1,27 @@
-# T3 Watch
+# P3 Code
 
-> T3 Code companion for Amazfit.
-> Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.
+> Portable 3 Code — usage, token, and quota monitor for your wrist.
+> Compatible with T3 Code servers and Zepp OS 4.0+ watches.
 
 ## Product
 
-- T3 Watch runs on Zepp OS. Compatibility is confirmed for Amazfit T-Rex 3 running Zepp OS 4.0.
-- The public Zepp Store app uses the hosted proxy at https://t3watch.devarshi.dev.
+- P3 Code (Portable 3 Code) runs on Zepp OS 4.0+ and is configured for Amazfit T-Rex 3 (round) and Amazfit Bip 6 (square).
+- P3 Code depends on an active Bluetooth connection to the Zepp App on the paired phone to sync live data. When disconnected, it continues displaying the last cached snapshot marked CACHED or SYNC ERR, or shows PHONE LINK REQUIRED / REFRESH FAILED if no cache exists.
+- The public Zepp Store app uses the hosted proxy at https://p3code.devarshi.dev.
 - Most users do not need to build the app or host a proxy.
 - To connect, users provide a publicly reachable HTTPS URL for their T3 Code server and a read-only session token, then pair their watch using the setup dashboard.
 - The T3 Code session token is stored by the gateway and is not sent to the watch. The watch uses a separate revocable device key.
 - The app is free and licensed under AGPL-3.0.
-- T3 Watch is not affiliated with T3 Tools.
+- P3 Code is not affiliated with T3 Tools, Zepp Health, or Amazfit.
 - Feedback & Support: me@devarshi.dev
 
 ## Key pages
 
-- [Overview](https://t3watch.devarshi.dev/): product details and common questions.
-- [Installation and setup](https://t3watch.devarshi.dev/install/): install the public app, connect a T3 Code server, and pair a watch.
-- [Pairing dashboard](https://t3watch.devarshi.dev/pair/): create a pairing code and manage a device key. This page is for interactive use and is not indexed.
-- [Privacy policy](https://t3watch.devarshi.dev/privacy/): data stored and processed by the app and hosted gateway.
-- [Terms of use](https://t3watch.devarshi.dev/terms/): service terms.
+- [Overview](https://p3code.devarshi.dev/): product details and common questions.
+- [Installation and setup](https://p3code.devarshi.dev/install/): install the public app, connect a T3 Code server, and pair a watch.
+- [Pairing dashboard](https://p3code.devarshi.dev/pair/): create a pairing code and manage a device key. This page is for interactive use and is not indexed.
+- [Privacy policy](https://p3code.devarshi.dev/privacy/): data stored and processed by the app and hosted gateway.
+- [Terms of use](https://p3code.devarshi.dev/terms/): service terms.
 - [Source code](https://github.com/devarshishimpi/t3zepp): app, gateway, and site source.
 
 ## Optional self-hosting

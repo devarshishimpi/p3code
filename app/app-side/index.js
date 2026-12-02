@@ -44,7 +44,7 @@ function parseStored(key) {
 
 let inFlightLoad = null;
 
-const WORKER_URL = "https://t3watch.devarshi.dev";
+const WORKER_URL = "https://p3code.devarshi.dev";
 
 async function loadUsage(timeZone) {
   if (inFlightLoad) return inFlightLoad;

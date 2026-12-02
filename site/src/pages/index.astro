@@ -12,38 +12,38 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://t3watch.devarshi.dev/#website",
-      url: "https://t3watch.devarshi.dev/",
-      name: "T3 Watch",
+      "@id": "https://p3code.devarshi.dev/#website",
+      url: "https://p3code.devarshi.dev/",
+      name: "P3 Code",
       description:
-        "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
+        "Portable 3 Code — usage, token, and quota monitor for your wrist. Compatible with T3 Code servers and Zepp OS watches.",
       inLanguage: "en",
-      publisher: { "@id": "https://t3watch.devarshi.dev/#creator" },
+      publisher: { "@id": "https://p3code.devarshi.dev/#creator" },
     },
     {
       "@type": "Person",
-      "@id": "https://t3watch.devarshi.dev/#creator",
+      "@id": "https://p3code.devarshi.dev/#creator",
       name: "Devarshi Shimpi",
       url: "https://devarshi.dev/",
       email: "me@devarshi.dev",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://t3watch.devarshi.dev/#application",
-      name: "T3 Watch",
-      url: "https://t3watch.devarshi.dev/",
+      "@id": "https://p3code.devarshi.dev/#application",
+      name: "P3 Code",
+      url: "https://p3code.devarshi.dev/",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Zepp OS 4.0",
       description:
-        "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
+        "Portable 3 Code — usage, token, and quota monitor for your wrist. Compatible with T3 Code servers and Zepp OS watches.",
       license: "https://www.gnu.org/licenses/agpl-3.0.html",
       isAccessibleForFree: true,
-      author: { "@id": "https://t3watch.devarshi.dev/#creator" },
+      author: { "@id": "https://p3code.devarshi.dev/#creator" },
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
-        url: "https://t3watch.devarshi.dev/install/",
+        url: "https://p3code.devarshi.dev/install/",
       },
     },
   ],
@@ -51,8 +51,8 @@ const structuredData = {
 ---
 
 <SiteLayout
-  title="T3 Watch | T3 Code companion for Amazfit."
-  description="Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more."
+  title="P3 Code | Portable 3 Code — usage, token, and quota monitor for your wrist."
+  description="Portable 3 Code — usage, token, and quota monitor for your wrist. Compatible with T3 Code servers and Zepp OS watches."
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <SiteNav page="home" />
@@ -61,17 +61,18 @@ const structuredData = {
       <HeroWatchGroup />
       <div class="hero-content">
         <h1 id="hero-title">
-          T3 Code companion
+          Portable 3 Code
           <br />
-          <span>for Amazfit.</span>
+          <span>for your wrist.</span>
         </h1>
         <p class="hero-copy">
-          Bring the useful bits of T3 Code to your Amazfit watch: quick updates
-          on usage, limits, notifications, and more.
+          P3 Code (Portable 3 Code) brings quick updates on coding usage, model
+          breakdowns, and quota limits to compatible Zepp OS watches such as
+          Amazfit T-Rex 3 and Amazfit Bip 6 when connected to a T3 Code server.
         </p>
         <div class="actions">
           <a class="button primary" href="/install">
-            Install T3 Watch
+            Install P3 Code
           </a>
           <a
             class="button"
@@ -98,14 +99,15 @@ const structuredData = {
               <em>Keep moving.</em>
             </h2>
             <p>
-              Bring the useful bits of T3 Code to your Amazfit watch: quick
-              updates on usage, limits, notifications, and more.
+              Check cost summaries, token trends, top models, and provider quota
+              windows on your wrist—synced through the Zepp App with cached
+              fallback when offline.
             </p>
           </div>
           <div
             class="stats-card"
             role="region"
-            aria-label="Illustrative T3 Watch watch screen with provider usage trend"
+            aria-label="Illustrative P3 Code watch screen with provider usage trend"
           >
             <div class="stats-top">
               <span>Usage overview</span>
@@ -153,28 +155,30 @@ const structuredData = {
             </p>
           </div>
           <article>
-            <div class="feature-index">01 / T3 CODE</div>
+            <div class="feature-index">01 / USAGE</div>
             <h3>Start with the useful signal</h3>
             <p>
-              The current release puts T3 Code usage at a glance on your
-              watch. It is the first capability in a growing companion.
+              P3 Code puts T3 Code usage, trends, and quota limits at a glance
+              on your watch. It depends on the Zepp App on your phone to sync
+              and keeps your last cached snapshot available offline.
             </p>
           </article>
           <article>
             <div class="feature-index">02 / GATEWAY</div>
             <h3>Keep the session close</h3>
             <p>
-              The <a href="https://t3watch.devarshi.dev">public gateway</a>{" "}
-              connects to your T3 Code server over HTTPS. Your T3 Code session
+              The <a href="https://p3code.devarshi.dev">public gateway</a>{" "}
+              connects to your T3 Code server over HTTPS. Your scoped session
               token never goes to the watch.
             </p>
           </article>
           <article>
-            <div class="feature-index">03 / AMAZFIT</div>
+            <div class="feature-index">03 / WATCH</div>
             <h3>Carry a device key</h3>
             <p>
-              The watch uses a revocable device key to sync. Compatibility is
-              confirmed for T-Rex 3; other renders are illustrative.
+              The watch uses a revocable device key to sync through Zepp App.
+              Compatibility is built for round and square Zepp OS 4.0+ watches
+              including Amazfit T-Rex 3 and Amazfit Bip 6.
             </p>
           </article>
         </div>
@@ -186,38 +190,41 @@ const structuredData = {
           <div class="section-label">Before you install</div>
           <h2 id="faq-title">Good to know.</h2>
           <p>
-            A few practical details about compatibility, data, and the
-            connection.
+            A few practical details about compatibility, offline behavior, data,
+            and the connection.
           </p>
         </div>
         <div class="faq-list">
           <details name="landing-faq">
-            <summary>Which Amazfit watches are supported?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <summary>Which watches are supported?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
-              Compatibility is confirmed for Amazfit T-Rex 3 running Zepp OS
-              4.0. Other watch renders on this site are illustrative, not
-              compatibility claims.
+              Compatibility is configured for Amazfit T-Rex 3 (round) and
+              Amazfit Bip 6 (square) running Zepp OS 4.0 or later. Other watch
+              renders on this site are illustrative.
             </p>
           </details>
           <details name="landing-faq">
-            <summary>Is T3 Watch free?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <summary>Is P3 Code free?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
-              Yes. T3 Watch is free and open source under the AGPL-3.0 license.
-              A compatible watch and T3 Code server are required.
+              Yes. P3 Code is free and open source under the AGPL-3.0 license.
+              A compatible watch, the Zepp App on your phone, and a T3 Code
+              server are required.
             </p>
           </details>
           <details name="landing-faq">
-            <summary>What does the watch display?<span class="faq-toggle" aria-hidden="true">+</span></summary>
+            <summary>What happens when the watch is disconnected?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
-              T3 Code usage totals, tokens, provider limits, and
-              trends—summarized for a quick check on your wrist.
+              P3 Code depends on an active Bluetooth connection to the Zepp App
+              to fetch live updates. When disconnected, it continues showing your
+              last cached snapshot marked CACHED or SYNC ERR, or displays PHONE
+              LINK REQUIRED / REFRESH FAILED if no cache exists yet.
             </p>
           </details>
           <details name="landing-faq">
             <summary>Do I need to build the app or run a proxy?<span class="faq-toggle" aria-hidden="true">+</span></summary>
             <p>
               No. Install the public Zepp Store app and use the hosted proxy at
-              t3watch.devarshi.dev. You only need to connect your T3 Code server
+              p3code.devarshi.dev. You only need to connect your T3 Code server
               and pair your watch. Building the app or running your own proxy
               is optional.
             </p>
@@ -228,7 +235,8 @@ const structuredData = {
               No. The gateway stores the scoped read-only session token in its
               Cloudflare D1 device record so it can read usage. The token is
               not sent to the watch; use a gateway you trust and revoke the
-              token when needed. The watch receives a separate revocable key.
+              device key or session token when needed. See the{" "}
+              <a href="/privacy">Privacy Policy</a> for details.
             </p>
           </details>
           <details name="landing-faq">
@@ -249,7 +257,7 @@ const structuredData = {
           <div class="section-label">One quick setup</div>
           <h2>Start with your first sync.</h2>
           <p>
-            Install T3 Watch, connect your T3 Code server, then check in
+            Install P3 Code, connect your T3 Code server, then check in
             whenever you like. Setup walks you through each step.
           </p>
           <a class="button primary" href="/install">
@@ -275,10 +283,10 @@ const structuredData = {
         </aside>
       </div>
     </section>
-    <section class="manifesto" aria-label="T3 Watch project vision">
+    <section class="manifesto" aria-label="P3 Code project vision">
       <div class="manifesto-inner">
-        <p>Built around the tools you already use.<br /><em>Made for wherever T3 Code goes next.</em></p>
-        <div class="manifesto-foot"><span>DESIGNED TO GROW WITH T3 CODE</span></div>
+        <p>Built around the tools you already use.<br /><em>Portable 3 Code — made for quick check-ins from your wrist.</em></p>
+        <div class="manifesto-foot"><span>INDEPENDENT OPEN-SOURCE COMPANION</span></div>
       </div>
     </section>
   </main>
@@ -288,10 +296,10 @@ const structuredData = {
       "@graph": [
         {
           "@type": "SoftwareApplication",
-          "name": "T3 Watch",
+          "name": "P3 Code",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Zepp OS 4.0",
-          "description": "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
+          "description": "Portable 3 Code — usage, token, and quota monitor for your wrist. Compatible with T3 Code servers and Zepp OS watches.",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "license": "https://www.gnu.org/licenses/agpl-3.0.html"
         },
@@ -300,18 +308,18 @@ const structuredData = {
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Which Amazfit watches are supported?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Compatibility is confirmed for Amazfit T-Rex 3 running Zepp OS 4.0. Other watch renders are illustrative, not compatibility claims." }
+              "name": "Which watches are supported?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Compatibility is configured for Amazfit T-Rex 3 and Amazfit Bip 6 running Zepp OS 4.0 or later. Other watch renders are illustrative." }
             },
             {
               "@type": "Question",
-              "name": "What does T3 Watch display?",
-              "acceptedAnswer": { "@type": "Answer", "text": "T3 Watch shows T3 Code usage totals, tokens, provider limits, and trends in a compact watch view." }
+              "name": "What happens when the watch is disconnected?",
+              "acceptedAnswer": { "@type": "Answer", "text": "P3 Code depends on the Zepp App to sync live updates. When disconnected, it degrades gracefully by showing the last cached snapshot marked CACHED or SYNC ERR, or PHONE LINK REQUIRED when no cache exists." }
             },
             {
               "@type": "Question",
-              "name": "Is T3 Watch free?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Yes. T3 Watch is free and open source under the AGPL-3.0 license. A compatible watch and T3 Code server are required." }
+              "name": "Is P3 Code free?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. P3 Code is free and open source under the AGPL-3.0 license. A compatible watch, the Zepp App, and a T3 Code server are required." }
             }
           ]
         }

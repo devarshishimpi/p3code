@@ -4,11 +4,11 @@ import "../styles/code-copy.css";
 
 const {
   title,
-  description = "Bring the useful bits of T3 Code to your Amazfit watch: quick updates on usage, limits, notifications, and more.",
+  description = "Portable 3 Code — usage, token, and quota monitor for your wrist. Compatible with T3 Code servers and Zepp OS watches.",
   noindex = false,
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const socialImage = Astro.site ? new URL("/t3-icon.png", Astro.site) : undefined;
+const socialImage = Astro.site ? new URL("/p3-icon.png", Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -16,26 +16,26 @@ const socialImage = Astro.site ? new URL("/t3-icon.png", Astro.site) : undefined
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="application-name" content="T3 Watch" />
+    <meta name="application-name" content="P3 Code" />
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="T3 Watch" />
+    <meta property="og:site_name" content="P3 Code" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
-    {socialImage && <meta property="og:image:alt" content="T3 Watch app icon" />}
+    {socialImage && <meta property="og:image:alt" content="P3 Code app icon" />}
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
-    {socialImage && <meta name="twitter:image:alt" content="T3 Watch app icon" />}
+    {socialImage && <meta name="twitter:image:alt" content="P3 Code app icon" />}
     <meta name="theme-color" content="#09090b" />
-    <link rel="icon" type="image/png" href="/t3-icon.png" />
-    <link rel="apple-touch-icon" href="/t3-icon.png" />
+    <link rel="icon" type="image/png" href="/p3-icon.png" />
+    <link rel="apple-touch-icon" href="/p3-icon.png" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,19 +78,37 @@ const socialImage = Astro.site ? new URL("/t3-icon.png", Astro.site) : undefined
       const hero = document.querySelector(".hero");
       const footer = document.querySelector("[data-dock-home]");
 
-      if (hero && footer && "IntersectionObserver" in window) {
+      if (hero && footer) {
         const footerParent = footer.parentNode;
         const footerNext = footer.nextSibling;
-        const heroObserver = new IntersectionObserver(([entry]) => {
-          const atPageEnd = !entry.isIntersecting;
+        const mobileViewport = window.matchMedia("(max-width: 760px)");
+        let heroVisible = true;
+
+        const syncHomeFooter = () => {
+          const atPageEnd = mobileViewport.matches || !heroVisible;
           footer.classList.toggle("is-at-page-end", atPageEnd);
           if (atPageEnd && footer.parentNode !== hero.parentNode) {
             hero.parentNode.append(footer);
           } else if (!atPageEnd && footer.parentNode !== footerParent) {
             footerParent.insertBefore(footer, footerNext);
           }
-        });
-        heroObserver.observe(hero);
+        };
+
+        if ("IntersectionObserver" in window) {
+          const heroObserver = new IntersectionObserver(([entry]) => {
+            heroVisible = entry.isIntersecting;
+            syncHomeFooter();
+          });
+          heroObserver.observe(hero);
+        }
+
+        if (typeof mobileViewport.addEventListener === "function") {
+          mobileViewport.addEventListener("change", syncHomeFooter);
+        } else {
+          mobileViewport.addListener(syncHomeFooter);
+        }
+
+        syncHomeFooter();
       }
 
       const codeBlocks = document.querySelectorAll("pre");
