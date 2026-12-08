@@ -13,6 +13,7 @@ const MAX_BODY_BYTES = 4096;
 const MAX_RESPONSE_BYTES = 64_000;
 const PAIRING_INIT_LIMIT = 5;
 const PAIRING_CLAIM_LIMIT = 10;
+const TRAILING_SLASH_PATHS = new Set(["/install", "/pair", "/privacy", "/terms"]);
 
 async function rateLimitPairing(request, env, path, limit) {
   if (!env.DB) return true;
@@ -111,6 +112,14 @@ export function createWorker({ readUsage = readT3Usage, clock = () => new Date()
   return {
     async fetch(request, env, ctx) {
       const url = new URL(request.url);
+      if (
+        url.hostname === "p3code.devarshi.dev" &&
+        (url.protocol === "http:" || (request.headers.get("cf-visitor") ?? "").includes('"scheme":"http"'))
+      ) {
+        const httpsUrl = new URL(url.toString());
+        httpsUrl.protocol = "https:";
+        return Response.redirect(httpsUrl.toString(), 301);
+      }
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/health") {
         return request.method === "HEAD"
           ? new Response(null, {
@@ -188,6 +197,11 @@ export function createWorker({ readUsage = readT3Usage, clock = () => new Date()
       }
 
       if (url.pathname !== "/v1/usage") {
+        if ((request.method === "GET" || request.method === "HEAD") && TRAILING_SLASH_PATHS.has(url.pathname)) {
+          const redirectUrl = new URL(url.toString());
+          redirectUrl.pathname = `${url.pathname}/`;
+          return Response.redirect(redirectUrl.toString(), 301);
+        }
         if (
           (request.method === "GET" || request.method === "HEAD") &&
           !url.pathname.startsWith("/api/") &&
@@ -219,7 +233,7 @@ export function createWorker({ readUsage = readT3Usage, clock = () => new Date()
         if ((!customT3Base || !customT3Token) && deviceKey && env.DB) {
           const device = await getDevice(env.DB, deviceKey);
           if (!device) {
-            return json({ error: "Device key not recognized or revoked. Pair at https://p3code.devarshi.dev/pair" }, 401);
+            return json({ error: "Device key not recognized or revoked. Pair at https://p3code.devarshi.dev/pair/" }, 401);
           }
           customT3Base = device.t3_base_url;
           customT3Token = device.t3_access_token;

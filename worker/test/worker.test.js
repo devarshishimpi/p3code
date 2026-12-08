@@ -20,8 +20,10 @@ const mockStaticAssets = {
     const path = new URL(request.url).pathname;
     const pages = {
       "/": "<!doctype html><title>P3 Code landing</title>",
-      "/install": "<!doctype html><title>Install P3 Code</title>",
-      "/pair": "<!doctype html><title>P3 Code Pairing</title>",
+      "/install/": "<!doctype html><title>Install P3 Code</title>",
+      "/pair/": "<!doctype html><title>P3 Code Pairing</title>",
+      "/privacy/": "<!doctype html><title>Privacy Policy</title>",
+      "/terms/": "<!doctype html><title>Terms of Service</title>",
     };
     const html = pages[path];
     return new Response(html ?? "Not found", {
@@ -40,8 +42,37 @@ test("serves static pages through Assets and health check on /health", async () 
   const html = await root.text();
   assert.match(html, /P3 Code landing/);
 
-  const install = await worker.fetch(request({}, "GET", "/install"), env);
+  const install = await worker.fetch(request({}, "GET", "/install/"), env);
+  assert.equal(install.status, 200);
   assert.match(await install.text(), /Install P3 Code/);
+
+  const pairRedirect = await worker.fetch(request({}, "GET", "/pair"), env);
+  assert.equal(pairRedirect.status, 301);
+  assert.equal(pairRedirect.headers.get("location"), "https://worker.example.test/pair/");
+
+  for (const path of ["/install", "/pair", "/privacy", "/terms"]) {
+    const getRedirect = await worker.fetch(new Request(`https://p3code.devarshi.dev${path}?utm=1`, { method: "GET" }), env);
+    assert.equal(getRedirect.status, 301);
+    assert.equal(getRedirect.headers.get("location"), `https://p3code.devarshi.dev${path}/?utm=1`);
+
+    const headRedirect = await worker.fetch(new Request(`https://p3code.devarshi.dev${path}`, { method: "HEAD" }), env);
+    assert.equal(headRedirect.status, 301);
+    assert.equal(headRedirect.headers.get("location"), `https://p3code.devarshi.dev${path}/`);
+  }
+
+  const httpRedirect = await worker.fetch(new Request("http://p3code.devarshi.dev/health?foo=bar"), env);
+  assert.equal(httpRedirect.status, 301);
+  assert.equal(httpRedirect.headers.get("location"), "https://p3code.devarshi.dev/health?foo=bar");
+
+  const cfVisitorRedirect = await worker.fetch(
+    new Request("https://p3code.devarshi.dev/", { headers: { "cf-visitor": '{"scheme":"http"}' } }),
+    env,
+  );
+  assert.equal(cfVisitorRedirect.status, 301);
+  assert.equal(cfVisitorRedirect.headers.get("location"), "https://p3code.devarshi.dev/");
+
+  const otherHostHttp = await worker.fetch(new Request("http://worker.example.test/health"), env);
+  assert.equal(otherHostHttp.status, 200);
 
   const health = await worker.fetch(request({}, "GET", "/health"), env);
   assert.deepEqual(await health.json(), { ok: true });
@@ -348,8 +379,8 @@ test("serves /pair and handles D1 deviceKey pairing and usage flow", async () =>
 
   const env = { DB: mockDb, ASSETS: mockStaticAssets };
 
-  // 1. GET /pair returns HTML
-  const pairPage = await worker.fetch(new Request("https://p3code.devarshi.dev/pair"), env);
+  // 1. GET /pair/ returns HTML
+  const pairPage = await worker.fetch(new Request("https://p3code.devarshi.dev/pair/"), env);
   assert.equal(pairPage.status, 200);
   assert.match(await pairPage.text(), /P3 Code Pairing/);
 
