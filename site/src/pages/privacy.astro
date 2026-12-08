@@ -66,7 +66,7 @@ import "../styles/rounded-ui.css";
         <section>
           <h2>Deletion methods and token revocation</h2>
           <ul>
-            <li><strong>Revoke device key (gateway deletion):</strong> Use the Revoke Key tab in the <a href="/pair">pairing dashboard</a> (or send a request to <code>/api/device/revoke</code>) to permanently delete your active device record, server URL, and stored session token from the Cloudflare D1 database.</li>
+            <li><strong>Revoke device key (gateway deletion):</strong> Use the Revoke Key tab in the <a href="/pair/">pairing dashboard</a> (or send a request to <code>/api/device/revoke</code>) to permanently delete your active device record, server URL, and stored session token from the Cloudflare D1 database.</li>
             <li><strong>Revoke account session token:</strong> Run <code>t3 auth session revoke &lt;session-id&gt;</code> in your T3 Code environment to immediately invalidate the read-only session token itself.</li>
             <li><strong>Delete local app &amp; watch data:</strong> Clear your Device Key in the P3 Code companion settings inside the Zepp App, or uninstall P3 Code from your watch and phone to remove all locally cached usage snapshots and settings.</li>
           </ul>

@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://p3code.devarshi.dev",
   output: "static",
-  trailingSlash: "ignore",
+  trailingSlash: "always",
   vite: {
     plugins: [tailwindcss()],
   },
